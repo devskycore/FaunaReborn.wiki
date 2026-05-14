@@ -1,75 +1,90 @@
-# FaunaReborn Documentation
+# FaunaReborn Server Operations Wiki
 
-> Technical documentation for developers, contributors, and maintainers.
+> Official operational documentation for installing, configuring, and maintaining FaunaReborn in Minecraft server environments.
 
 ---
 
 ## Overview
 
-FaunaReborn is a project focused on [short product purpose here].  
-This wiki centralizes setup instructions, architecture decisions, development workflows, and operational guidance.
+This wiki is intended for:
 
-## Project Status
+- Server administrators
+- Technical operators
+- Staff responsible for deployment and maintenance
 
-| Field | Value |
-|---|---|
-| Status | Active |
-| Environment | Development / Staging / Production |
-| Last Updated | 2026-05-14 |
-| Maintainer | @your-github-user |
+This documentation focuses on **production/staging server operation**, not plugin development workflows.
 
 ---
 
-## Quick Start
+## Documentation Scope
 
-If you are new to the project, follow this path:
+This wiki covers:
 
-1. Read [Getting Started](Getting-Started)
-2. Complete [Local Installation](Instalacion-local)
-3. Follow [Development Guide](Guia-de-desarrollo)
+- Installation and upgrade procedures
+- Configuration and runtime behavior
+- Permission model and command usage
+- Validation, monitoring, and troubleshooting
+- Backup, rollback, and maintenance practices
 
 ---
 
-## Documentation Index
+## Quick Navigation
 
-### Setup
+## Setup
 - [Getting Started](Getting-Started)
-- [Local Installation](Instalacion-local)
+- [Configuration](Configuration)
 
-### Engineering
-- [Architecture](Arquitectura)
-- [Development Guide](Guia-de-desarrollo)
+## Access Control
+- [Permissions](Permissions)
+- [Commands](Commands)
 
-### Support
+## Operations
+- [Operations Runbook](Operations-Runbook)
+- [Troubleshooting](Troubleshooting)
+
+## Support
 - [FAQ](FAQ)
 
 ---
 
-## Contribution Workflow
+## Recommended Onboarding Path
 
-Before opening a Pull Request:
+For first-time setup, follow this order:
 
-- Ensure the project builds successfully on your machine.
-- Run all required tests.
-- Update documentation for any behavior or workflow changes.
-- Keep commits clear and atomic.
+1. [Getting Started](Getting-Started)
+2. [Configuration](Configuration)
+3. [Permissions](Permissions)
+4. [Commands](Commands)
+5. [Operations Runbook](Operations-Runbook)
 
 ---
 
-## Documentation Standards
+## Operational Standards
 
-To keep this wiki useful and maintainable:
+Before applying changes in production:
 
-- Write concise, task-oriented sections.
-- Include prerequisites, exact commands, and expected outcomes.
-- Prefer examples over long explanations.
-- Update docs in the same PR when code changes affect setup or usage.
+- Validate changes in staging first
+- Keep backups of plugin data/config before upgrades
+- Apply least-privilege permissions for staff roles
+- Record version changes and operational incidents
+
+---
+
+## Version and Ownership
+
+| Field | Value |
+|---|---|
+| Documentation Status | Active |
+| Intended Environment | Staging / Production |
+| Last Updated | 2026-05-14 |
+| Documentation Owner | @your-github-user |
 
 ---
 
 ## Need Help?
 
-If something is unclear:
+If behavior differs from this documentation:
 
-- Open an issue with the `documentation` label.
-- Describe your context, expected behavior, and what you already tried.
+- Open an issue with reproducible steps
+- Include server version, plugin version, and logs
+- Reference the relevant wiki page section
