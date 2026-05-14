@@ -45,10 +45,6 @@ It does not focus on internal plugin development workflows.
 - [Permissions](Permissions)
 - [Commands](Commands)
 
-## Operations
-- [Operations Runbook](Operations-Runbook)
-- [Troubleshooting](Troubleshooting)
-
 ## Support
 - [FAQ](FAQ)
 
