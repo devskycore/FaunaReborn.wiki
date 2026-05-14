@@ -95,7 +95,6 @@ or
 - [Commands](Commands)
 - [Getting Started](Getting-Started)
 - [Configuration](Configuration)
-- [Operations Runbook](Operations-Runbook)
 
 ---
 
