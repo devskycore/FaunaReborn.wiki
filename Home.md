@@ -1,6 +1,6 @@
 # FaunaReborn Wiki
 
-> Official documentation for installing, configuring, and operating FaunaReborn on Paper/Folia Minecraft servers.
+> Official documentation for installing and configuring FaunaReborn on Paper/Folia Minecraft servers.
 
 ---
 
@@ -12,26 +12,7 @@ FaunaReborn turns passive farm mobs into configurable hostile encounters, with f
 - **Folia** support
 - Per-species modular architecture: **Chicken, Cow, Pig**
 - Performance controls (LOD, chunk/world/tick limits)
-- YAML-based configuration with live reload workflow
-
----
-
-## Wiki Scope
-
-This wiki is intended for:
-
-- Server administrators
-- Technical operators
-- Staff responsible for staging/production maintenance
-
-It covers:
-
-- Installation and upgrade procedures
-- Global and per-entity configuration
-- Commands and permission model
-- Safe operations (validation, rollback, troubleshooting)
-
-It does not focus on internal plugin development workflows.
+- YAML-based configuration with hot reload workflow
 
 ---
 
@@ -50,7 +31,7 @@ It does not focus on internal plugin development workflows.
 
 ---
 
-## Current Functional Scope (Repository)
+## Core
 
 Implemented and configurable entities:
 
@@ -82,28 +63,6 @@ Current subcommands:
 - `reload`
 - `gui`
 - `lang`
-
----
-
-## Recommended Onboarding Path
-
-1. [Getting Started](Getting-Started)
-2. [Configuration](Configuration)
-3. [Permissions](Permissions)
-4. [Commands](Commands)
-5. [Operations Runbook](Operations-Runbook)
-
----
-
-## Operational Baseline
-
-Before applying changes to production:
-
-- Validate all changes in staging first
-- Back up `plugins/FaunaReborn/` before upgrades
-- Validate LOD and per-tick/per-chunk limits for your server profile
-- Apply least-privilege permissions (`fauna.command.*`, `fauna.admin`, `fauna.*`)
-- Record deployed version and operational incidents
 
 ---
 
