@@ -179,26 +179,6 @@ Primary blocks:
 
 ---
 
-## Safe Change Workflow
-
-1. Back up `plugins/FaunaReborn/`.
-2. Edit one section at a time.
-3. Run `/fauna reload`.
-4. Validate logs and in-game behavior.
-5. Revert quickly if aggression or performance deviates from target.
-
----
-
-## Recommended First Tuning Pass
-
-1. Set `world-filter.mode` and world list correctly.
-2. Validate `lod` distances/intervals for your server size.
-3. Confirm targeting ignore filters match your vanish/god-mode tooling.
-4. Tune per-entity provocation thresholds for your gameplay style.
-5. Stress-test in staging before production rollout.
-
----
-
 ## Troubleshooting Config Issues
 
 - YAML syntax errors: check indentation/spaces, then reload/restart.
