@@ -2,21 +2,7 @@
 
 ## Purpose
 
-This guide explains how to install, bootstrap, and validate **FaunaReborn** on a live Minecraft server.
-
----
-
-## Scope
-
-This page covers:
-
-- Server-side plugin installation
-- First startup and generated files
-- Minimum operational configuration
-- Command and permission smoke tests
-- Upgrade and rollback basics
-
-This page does not cover plugin development/build workflows.
+This guide explains how to install **FaunaReborn** on a Minecraft server.
 
 ---
 
@@ -26,13 +12,7 @@ Before installation, verify:
 
 - **Server software**: Paper-compatible server (FaunaReborn targets Paper API `1.21.x`)
 - **Folia**: Supported
-- **Java runtime**: **Java 21** (project toolchain target)
-- Access to:
-  - `plugins/` directory
-  - Server console/logs
-  - Restart procedure
-
-Recommended: deploy to staging first, then production.
+- **Java runtime**: **Java 21**
 
 ---
 
@@ -47,7 +27,7 @@ Shut down the server cleanly before adding or upgrading the plugin.
 Place the FaunaReborn JAR into your server `plugins/` directory.
 
 Example:
-`plugins/FaunaReborn-<version>.jar`
+`plugins/FaunaReborn.jar`
 
 ## 3. Start the server
 
@@ -59,7 +39,7 @@ Validate that FaunaReborn enables without exceptions in console logs.
 
 ---
 
-## First Startup Output (Expected Files)
+## First Startup (Expected Files)
 
 On first boot, FaunaReborn generates its runtime directory under:
 
@@ -78,10 +58,8 @@ Review these files first:
 Recommended first-pass workflow:
 
 1. Start once to generate files
-2. Stop server
-3. Edit configs
-4. Start server again
-5. Validate logs and in-game behavior
+2. Edit configs
+3. Validate logs and in-game behavior
 
 ---
 
@@ -106,7 +84,7 @@ Then review per-entity modules in:
 
 ---
 
-## Command Smoke Test
+## Command Test
 
 Base command: `/fauna`  
 Aliases: `/faunareborn`, `/fr`
@@ -139,44 +117,6 @@ Primary permission nodes:
 - `fauna.command.reload`
 - `fauna.command.gui`
 - `fauna.command.lang`
-
-Operational recommendation: grant least privilege by role; reserve `fauna.*` for trusted admins.
-
----
-
-## Post-Install Validation Checklist
-
-After installation or config changes, verify:
-
-- Plugin enables successfully at startup
-- No YAML parse/config validation errors in logs
-- `/fauna` command set responds correctly
-- Permission restrictions behave as intended
-- Entity modules (chicken/cow/pig) operate as configured
-- No immediate tick/performance spikes under normal load
-
----
-
-## Upgrade Procedure
-
-1. Back up `plugins/FaunaReborn/`
-2. Stop server
-3. Replace old JAR with new JAR
-4. Start server and check startup logs
-5. Run command smoke test (`/fauna help`, `/fauna version`, `/fauna reload`, `/fauna entities`)
-6. Validate gameplay behavior in staging/controlled environment
-
----
-
-## Rollback Procedure
-
-If issues appear after upgrade:
-
-1. Stop server
-2. Restore previous FaunaReborn JAR
-3. Restore previous `plugins/FaunaReborn/` backup if needed
-4. Start server
-5. Re-run validation checklist
 
 ---
 
