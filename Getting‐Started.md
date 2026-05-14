@@ -2,35 +2,37 @@
 
 ## Purpose
 
-This guide explains how to install and run the FaunaReborn plugin in a server environment.
+This guide explains how to install, bootstrap, and validate **FaunaReborn** on a live Minecraft server.
 
 ---
 
 ## Scope
 
-This documentation is focused on:
+This page covers:
 
 - Server-side plugin installation
-- Required permissions
-- Main commands
-- Runtime configuration
-- Validation and troubleshooting
+- First startup and generated files
+- Minimum operational configuration
+- Command and permission smoke tests
+- Upgrade and rollback basics
 
-It is **not** focused on plugin development or build replication.
+This page does not cover plugin development/build workflows.
 
 ---
 
-## Requirements
+## Compatibility Requirements
 
-Before installing, ensure the target server has:
+Before installation, verify:
 
-- A compatible Minecraft server distribution (Paper/Spigot/Bukkit, as required)
-- A compatible Java runtime version
-- Access to the server `plugins/` directory
-- Permission to restart the server process
-- Operator/admin access in-game or console access
+- **Server software**: Paper-compatible server (FaunaReborn targets Paper API `1.21.x`)
+- **Folia**: Supported
+- **Java runtime**: **Java 21** (project toolchain target)
+- Access to:
+  - `plugins/` directory
+  - Server console/logs
+  - Restart procedure
 
-> Recommended: perform installation first in a staging server before production rollout.
+Recommended: deploy to staging first, then production.
 
 ---
 
@@ -38,136 +40,179 @@ Before installing, ensure the target server has:
 
 ## 1. Stop the server
 
-Stop the Minecraft server gracefully before installing or upgrading the plugin.
+Shut down the server cleanly before adding or upgrading the plugin.
 
-## 2. Copy plugin file
+## 2. Copy the plugin JAR
 
-Place the plugin JAR in the server plugins folder:
+Place the FaunaReborn JAR into your server `plugins/` directory.
 
+Example:
 `plugins/FaunaReborn-<version>.jar`
 
 ## 3. Start the server
 
-Start the server and wait for plugin load logs.
+Boot the server and wait for plugin initialization.
 
 ## 4. Confirm plugin load
 
-Check console output for successful enable message and no startup exceptions.
+Validate that FaunaReborn enables without exceptions in console logs.
 
 ---
 
-## First-Time Configuration
+## First Startup Output (Expected Files)
 
-On first startup, the plugin generates its config files (typically under `plugins/FaunaReborn/`).
+On first boot, FaunaReborn generates its runtime directory under:
 
-Recommended first steps:
+`plugins/FaunaReborn/`
 
-1. Stop server after first boot
-2. Review generated config files
-3. Adjust values for your environment
-4. Start server again and validate logs
+Review these files first:
 
----
+- `config.yml` (global behavior, targeting, LOD, caps, language, world filter)
+- `entities/chicken.yml`
+- `entities/cow.yml`
+- `entities/pig.yml`
+- `lang/english.yml`
+- `lang/spanish.yml`
+- `lang/portuguese.yml`
 
-## Permissions
+Recommended first-pass workflow:
 
-Define and document permission nodes used by the plugin.
-
-Example structure:
-
-- `faunareborn.admin` -> Full administrative access
-- `faunareborn.reload` -> Reload configuration
-- `faunareborn.command.<name>` -> Access to specific command
-
-> Grant only required permissions (principle of least privilege).
-
----
-
-## Commands
-
-Document the command contract clearly.
-
-Example structure:
-
-- `/fauna help` -> Shows command help
-- `/fauna reload` -> Reloads plugin configuration
-- `/fauna status` -> Shows plugin/runtime status
-
-For each command, include:
-
-- Required permission
-- Expected output
-- Typical admin use case
+1. Start once to generate files
+2. Stop server
+3. Edit configs
+4. Start server again
+5. Validate logs and in-game behavior
 
 ---
 
-## Verification Checklist
+## Minimum First Configuration
 
-After installation/config changes, verify:
+In `plugins/FaunaReborn/config.yml`, validate:
 
-- Plugin appears in plugin list
-- No errors in startup logs
-- Commands respond correctly
-- Permission restrictions behave as expected
-- Core plugin features operate in-game
+- `global-enabled: true`
+- `language.file: en` (or `es` / `pt`)
+- `world-filter.mode`: `ALL`, `WHITELIST`, or `BLACKLIST`
+- `lod.enabled` and distance/interval tiers
+- Hard caps:
+  - `max-active-hostile-chickens-per-chunk`
+  - `max-active-hostile-chickens-per-world`
+  - `max-processed-chickens-per-tick`
+
+Then review per-entity modules in:
+
+- `entities/chicken.yml`
+- `entities/cow.yml`
+- `entities/pig.yml`
+
+---
+
+## Command Smoke Test
+
+Base command: `/fauna`  
+Aliases: `/faunareborn`, `/fr`
+
+Run these checks:
+
+- `/fauna help`
+- `/fauna version`
+- `/fauna entities`
+- `/fauna about`
+- `/fauna reload`
+- `/fauna gui`
+- `/fauna lang en` (or `es` / `pt`)
+
+Expected result: commands execute without errors and respect sender permissions.
+
+---
+
+## Permission Baseline
+
+Primary permission nodes:
+
+- `fauna.*` (all commands)
+- `fauna.admin` (admin command set)
+- `fauna.command.help`
+- `fauna.command.help.admin`
+- `fauna.command.version`
+- `fauna.command.about`
+- `fauna.command.entities`
+- `fauna.command.reload`
+- `fauna.command.gui`
+- `fauna.command.lang`
+
+Operational recommendation: grant least privilege by role; reserve `fauna.*` for trusted admins.
+
+---
+
+## Post-Install Validation Checklist
+
+After installation or config changes, verify:
+
+- Plugin enables successfully at startup
+- No YAML parse/config validation errors in logs
+- `/fauna` command set responds correctly
+- Permission restrictions behave as intended
+- Entity modules (chicken/cow/pig) operate as configured
+- No immediate tick/performance spikes under normal load
 
 ---
 
 ## Upgrade Procedure
 
-When upgrading plugin versions:
-
-1. Backup current plugin directory (`plugins/FaunaReborn/`)
+1. Back up `plugins/FaunaReborn/`
 2. Stop server
 3. Replace old JAR with new JAR
-4. Start server and review migration/startup logs
-5. Validate commands and key features
+4. Start server and check startup logs
+5. Run command smoke test (`/fauna help`, `/fauna version`, `/fauna reload`, `/fauna entities`)
+6. Validate gameplay behavior in staging/controlled environment
 
 ---
 
 ## Rollback Procedure
 
-If upgrade fails:
+If issues appear after upgrade:
 
 1. Stop server
-2. Restore previous JAR
-3. Restore previous config backup (if needed)
-4. Start server and verify stable state
+2. Restore previous FaunaReborn JAR
+3. Restore previous `plugins/FaunaReborn/` backup if needed
+4. Start server
+5. Re-run validation checklist
 
 ---
 
-## Troubleshooting
+## Troubleshooting Quick Guide
 
-## Plugin does not load
+## Plugin does not enable
 
-- Confirm server version compatibility
-- Confirm Java version compatibility
-- Verify JAR is in correct `plugins/` folder
-- Inspect full stack trace from server logs
+- Confirm Paper/Folia compatibility and server version
+- Confirm Java 21 runtime
+- Confirm JAR path is correct (`plugins/`)
+- Inspect full startup stack trace
 
-## Commands not working
+## Commands do not work
 
-- Confirm permission assignment
-- Confirm command syntax
-- Test from console to isolate permission issues
+- Check assigned permission nodes
+- Test commands from console
+- Confirm command spelling/subcommand usage (`/fauna help`)
 
 ## Config changes not applied
 
-- Use reload command (if supported) or full restart
-- Validate YAML/JSON syntax in config files
-- Check logs for parse or validation errors
+- Run `/fauna reload` (for runtime reload path)
+- If behavior persists, perform full restart
+- Validate YAML formatting in edited files
 
 ---
 
-## Related Documentation
+## Related Pages
 
 - [Configuration](Configuration)
 - [Permissions](Permissions)
 - [Commands](Commands)
 - [Operations Runbook](Operations-Runbook)
+- [Troubleshooting](Troubleshooting)
 - [FAQ](FAQ)
 
 ---
 
 Last updated: 2026-05-14
-Owner: @your-github-user
+Project: https://github.com/devskycore/FaunaReborn
