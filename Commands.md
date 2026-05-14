@@ -1,11 +1,5 @@
 # Commands
 
-## Purpose
-
-This page documents the live command surface of **FaunaReborn** and how each command is intended to be used in server operations.
-
----
-
 ## Base Command
 
 - `/fauna`
@@ -35,26 +29,11 @@ If no subcommand is provided, `/fauna` opens the help output (permission-gated).
 
 ---
 
-## Operational Notes
+## Notes
 
 - Help output only shows commands the sender can execute.
 - Unknown subcommands return a command error message.
 - Permission failures return a no-permission message.
-- `/fauna reload` should be validated in logs after execution.
-- For major config changes, prefer restart over repeated reloads in production windows.
-
----
-
-## Recommended Validation
-
-After role/permission changes, test:
-
-1. `/fauna help`
-2. `/fauna version`
-3. `/fauna entities`
-4. `/fauna reload` (admin role only)
-5. `/fauna gui` (admin role only)
-6. `/fauna lang en` (admin role only)
 
 ---
 
