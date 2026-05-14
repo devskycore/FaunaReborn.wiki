@@ -208,8 +208,6 @@ If issues appear after upgrade:
 - [Configuration](Configuration)
 - [Permissions](Permissions)
 - [Commands](Commands)
-- [Operations Runbook](Operations-Runbook)
-- [Troubleshooting](Troubleshooting)
 - [FAQ](FAQ)
 
 ---
