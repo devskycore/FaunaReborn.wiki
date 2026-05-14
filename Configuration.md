@@ -213,8 +213,6 @@ Primary blocks:
 - [Getting Started](Getting-Started)
 - [Commands](Commands)
 - [Permissions](Permissions)
-- [Operations Runbook](Operations-Runbook)
-- [Troubleshooting](Troubleshooting)
 
 ---
 
