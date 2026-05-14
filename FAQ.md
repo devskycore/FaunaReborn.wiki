@@ -212,35 +212,12 @@ Tune:
 
 ---
 
-## Operational Best Practices
-
-### What is the safest first deployment flow?
-1. Install in staging
-2. Generate default files
-3. Apply minimal config changes
-4. Validate commands and behavior
-5. Promote to production with backup ready
-
-### What should I back up before upgrades?
-At minimum:
-
-- `plugins/FaunaReborn/`
-- Current FaunaReborn JAR
-
-### Can I run FaunaReborn in all worlds?
-Yes (`world-filter.mode: ALL`), but many servers prefer `WHITELIST` to control gameplay impact and performance domain.
-
-### Should every admin get `fauna.*`?
-Not always. Prefer least-privilege by role and grant only needed nodes.
-
----
-
 ## Quick Reference
 
 ### Runtime language codes
-- `en`
-- `es`
-- `pt`
+- `en` for English
+- `es` for Spanish (español)
+- `pt` for Portuguese (Português)
 
 ### Core admin commands
 - `/fauna reload`
