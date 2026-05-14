@@ -63,7 +63,6 @@ After role/permission changes, test:
 - [Permissions](Permissions)
 - [Configuration](Configuration)
 - [Getting Started](Getting-Started)
-- [Operations Runbook](Operations-Runbook)
 
 ---
 
