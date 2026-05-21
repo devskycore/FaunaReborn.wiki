@@ -25,7 +25,7 @@ If no subcommand is provided, `/fauna` opens the help output (permission-gated).
 | `/fauna reload` | Reloads plugin configuration and modules. | `fauna.command.reload` | Yes |
 | `/fauna gui` | Opens FaunaReborn admin GUI. | `fauna.command.gui` | Yes |
 | `/fauna lang` | Opens language selection UI (player) or usage guidance (console). | `fauna.command.lang` | Yes |
-| `/fauna lang <language>` | Changes runtime language (`en`, `es`, `pt`). | `fauna.command.lang` | Yes |
+| `/fauna lang <language>` | Changes runtime language (`en`, `es`, `pt`, `it`, `fr`). | `fauna.command.lang` | Yes |
 
 ---
 
@@ -45,5 +45,5 @@ If no subcommand is provided, `/fauna` opens the help output (permission-gated).
 
 ---
 
-Last updated: 2026-05-14
+Last updated: 2026-05-21
 Project: https://github.com/devskycore/FaunaReborn
