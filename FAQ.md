@@ -37,6 +37,8 @@ Under `plugins/FaunaReborn/`:
 - `lang/english.yml`
 - `lang/spanish.yml`
 - `lang/portuguese.yml`
+- `lang/italian.yml`
+- `lang/french.yml`
 
 ### How do I confirm the plugin loaded correctly?
 Check startup logs for successful enable and absence of exceptions.  
@@ -72,7 +74,7 @@ Help output is permission-filtered per sender.
 
 ### How do I change language at runtime?
 Use `/fauna lang <code>` with `fauna.command.lang`.  
-Available bundled codes are `en`, `es`, and `pt`.
+Available bundled codes are `en`, `es`, `pt`, `it` and `fr`.
 
 ---
 
@@ -216,8 +218,10 @@ Tune:
 
 ### Runtime language codes
 - `en` for English
-- `es` for Spanish (español)
+- `es` for Spanish (Español)
 - `pt` for Portuguese (Português)
+- `it` for Italian (Italiano)
+- `fr` for French (Français)
 
 ### Core admin commands
 - `/fauna reload`
@@ -232,5 +236,5 @@ Tune:
 
 ---
 
-Last updated: 2026-05-14  
+Last updated: 2026-05-21
 Project: https://github.com/devskycore/FaunaReborn
