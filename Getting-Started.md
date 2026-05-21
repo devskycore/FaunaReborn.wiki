@@ -54,6 +54,8 @@ Review these files first:
 - `lang/english.yml`
 - `lang/spanish.yml`
 - `lang/portuguese.yml`
+- `lang/italian.yml`
+- `lang/french.yml`
 
 Recommended first-pass workflow:
 
@@ -152,5 +154,5 @@ Primary permission nodes:
 
 ---
 
-Last updated: 2026-05-14
+Last updated: 2026-05-21
 Project: https://github.com/devskycore/FaunaReborn
