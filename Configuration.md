@@ -59,6 +59,8 @@ Supported shipped files:
 - `en` -> `lang/english.yml`
 - `es` -> `lang/spanish.yml`
 - `pt` -> `lang/portuguese.yml`
+- `it` -> `lang/italian.yml`
+- `fr` -> `lang/french.yml`
 
 ## World filter
 
@@ -196,5 +198,5 @@ Primary blocks:
 
 ---
 
-Last updated: 2026-05-14
+Last updated: 2026-05-21
 Project: https://github.com/devskycore/FaunaReborn
